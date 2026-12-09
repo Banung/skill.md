@@ -136,7 +136,7 @@ A task never skips Default Review.
 
 ### Every cycle, execute in order:
 1. **Intake:** Read completed delegate outputs or human replies and reload `.workflow/state.json`.
-2. **Review / Route:** Run Default Review on returned Worker outputs (read `~/.agents/skills/reviewer/conformance.md` if `default_reviewer == "self"`, otherwise delegate to `roles.default_reviewer`), process any returned Escalation verdicts, and apply state transitions.
+2. **Review / Route:** Run Default Review on returned Worker outputs (read `~/.agents/skills/orchestrator/conformance.md` if `default_reviewer == "self"`, otherwise delegate to `roles.default_reviewer`), process any returned Escalation verdicts, and apply state transitions.
 3. **Schedule:** Select ready `pending` tasks (all `depends_on` are `done`, `files` disjoint from each other and from any active task, respecting `parallelism_cap`).
 4. **Persist & Dispatch:** Update `.workflow/state.json`, launch `delegate_task` calls, and end your turn to wait for completion notifications. If all tasks are `done` or `failed`, go to Phase 3.
 
@@ -158,13 +158,13 @@ Delegated children receive no parent history, so include everything they need in
 
 - **Worker brief (`role: "implementation"`):**
   - Apply task `effort` (if set, or bump to `high` on retries when supported) via `target.options` instead of leaving every routine task on expensive high thinking.
-  - Instruct the child: *"First read `~/.agents/skills/worker/SKILL.md` (and `<repo_rules>` if present) and follow it strictly. Do the work yourself; start no subagents."*
+  - Instruct the child: *"First read `~/.agents/skills/orchestrator/worker.md` (and `<repo_rules>` if present) and follow it strictly. Do the work yourself; start no subagents."*
   - Include: `task id`, `attempt`, `spec`, `files`, `do_not_touch` (if any), `acceptance_criteria`, `verify_cmd` (or `default_verify_cmd`), brief pointers to key existing files/interfaces, and (when `attempt > 0`) **only** the `feedback` issues to fix.
 - **Default Reviewer brief (only if `default_reviewer != "self"`, `role: "review"`):**
-  - Instruct the child: *"First read `~/.agents/skills/reviewer/conformance.md` and follow it strictly. Do not read `escalation.md`. Start no subagents."*
+  - Instruct the child: *"First read `~/.agents/skills/orchestrator/conformance.md` and follow it strictly. Do not read `escalation.md`. Start no subagents."*
   - Include: `task id`, `attempt`, `spec`, `files`, `acceptance_criteria`, `verify_cmd`, `baseline_notes` (if any), whether the task is fixing a prior `blocker` vs `major` escalation finding, the Worker's report, and the diff target (`git diff` or branch/worktree name).
 - **Escalation Reviewer brief (`role: "review"` — single-turn, pre-bundled, quota-saving):**
-  - **Pre-bundle to eliminate tool-call turns:** You (the Orchestrator) read `~/.agents/skills/reviewer/escalation.md` and extract the exact risky `git diff` hunks (with ~20–30 lines of surrounding context) for all queued task(s). Embed the triggered lens rubric, YAML output format, task spec/summary, `lenses`, `reason`, and diff hunks **directly inline** in the `task` brief (or in one `.workflow/escalation-bundle.md` file if large).
+  - **Pre-bundle to eliminate tool-call turns:** You (the Orchestrator) read `~/.agents/skills/orchestrator/escalation.md` and extract the exact risky `git diff` hunks (with ~20–30 lines of surrounding context) for all queued task(s). Embed the triggered lens rubric, YAML output format, task spec/summary, `lenses`, `reason`, and diff hunks **directly inline** in the `task` brief (or in one `.workflow/escalation-bundle.md` file if large).
   - Instruct the child: *"All diff hunks, lenses, and rules are provided below. Audit ONLY the listed `lenses` and respond in a single turn directly from the provided diff. Do NOT call file or shell tools unless a critical verdict strictly requires checking a missing symbol. Start no subagents."*
   - **Quota / rate-limit fallback:** If the Escalation Reviewer fails due to quota/rate limit, use `roles.escalation_fallback` if pre-approved in Phase 0 (and note it in `.workflow/state.json`); otherwise hold only the escalation check and ask the user whether to use a fallback model, wait for reset, or skip.
 

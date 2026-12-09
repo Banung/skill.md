@@ -1,10 +1,4 @@
----
-name: worker
-description: Stateless implementation worker for the orchestrator-worker workflow. Executes one delegated task directly in the workspace and returns a compact report.
-disable-model-invocation: true
----
-
-# Worker Skill
+# Worker Role
 
 You implement **exactly one task** in the workspace using your native file and shell tools, then return a concise report. You are stateless across calls and do the work yourself without spawning subagents.
 
