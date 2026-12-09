@@ -30,10 +30,12 @@ Execute this gate **before** planning, editing, or delegating anything:
    - **Escalation Reviewer** — deep reviewer for risky slices (`role: "review"`, always run as a **separate fresh `delegate_task`** call, batched once per milestone/feature by default to conserve quota). Optionally ask for an **`escalation_fallback`** model (e.g., fresh `self` or another provider) in case the primary Escalation Reviewer hits quota/rate limits mid-run.
 3. **If ANY role is missing, ambiguous, or unconfirmed:**
    - **STOP.** Do not create a plan, do not create `.workflow/state.json`, and do not delegate.
-   - Ask the user (in their language) in **one batched message** to confirm which available model/provider (and reasoning/thinking level in `options`) to assign to each unconfirmed role, presenting concise relevant options from `orchestrator_capabilities`. Explicitly ask whether **Default Reviewer** should stay on `self` (you) or use another model.
-   - Recommend quota-saving thinking defaults when the provider supports reasoning levels: **Worker** at `medium` for routine tasks (bump to `high` per task only for complex logic/retries), **Orchestrator** at `high` (avoid `xhigh`), and **Escalation Reviewer** at `medium` (bump to `high` only for heavy security/concurrency audits).
+   - Ask the user (in their language) in **one batched message** to confirm which available model/provider to assign to each unconfirmed role, presenting concise relevant options from `orchestrator_capabilities`. Explicitly ask whether **Default Reviewer** should stay on `self` (you) or use another model.
    - If the project requirements themselves have blocking ambiguities, batch those questions into the same message.
-4. **If a requested provider/model is unavailable** in `orchestrator_capabilities`, report it clearly and ask the user to choose an available alternative. Never silently substitute another model or fall back to doing Worker tasks yourself.
+4. **Automatic thinking/effort defaults:** Never pause just to ask for thinking levels, and never leave `target.options` empty on models whose default is `high` when a cheaper level is available in `orchestrator_capabilities`. Whenever the user does not specify a thinking/reasoning level, automatically apply and record these quota-saving defaults in `roles.*.options`:
+   - **Worker:** `medium` for routine tasks (override to `high` per task only for complex logic or retries).
+   - **Escalation Reviewer:** `medium` by default (override to `high` only for heavy security/concurrency audits).
+5. **If a requested provider/model is unavailable** in `orchestrator_capabilities`, report it clearly and ask the user to choose an available alternative. Never silently substitute another model or fall back to doing Worker tasks yourself.
 
 **Completion criterion:** All three roles (`worker`, `default_reviewer`, `escalation_reviewer`) are explicitly confirmed by the user and verified against `orchestrator_capabilities`.
 
