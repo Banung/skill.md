@@ -10,7 +10,8 @@ Skill untuk menghilangkan kebiasaan tulisan AI pada laporan, dokumentasi teknis,
 
 ## Karakteristik utama
 
-- **Khusus bahasa Indonesia:** menargetkan ciri khas AI Indonesia (nominalisasi berlebih + verba ringan, konektor bertumpuk, ritme kalimat datar, kalke klausa Inggris, penyangkalan antisipatif, triplet, dan pembuka penanda arah), bukan terjemahan mentah aturan bahasa Inggris.
+- **Khusus bahasa Indonesia + pola struktural lintas bahasa:** menargetkan ciri khas AI Indonesia (nominalisasi berlebih + verba ringan, konektor bertumpuk, ritme kalimat datar, kalke klausa Inggris) sekaligus kebiasaan struktural & format AI (penyangkalan antisipatif, debat musuh imajiner, ekor penegas dangkal, pengisian celah spekulatif, mengulang konteks pada jawaban, *inline-header list*, judul berulang, dan tanda kutip berlebihan).
+- **Prioritas sinyal & kalibrasi suara ringan:** membedakan sinyal kuat (langsung disunting) dari sinyal lemah yang hanya disentuh bila bergerombol, serta otomatis mengikuti sampel tulisan pengguna bila dilampirkan.
 - **Istilah teknis Inggris tetap utuh:** istilah baku industri seperti `Edge AI`, `Store-and-Forward`, `Data Lakehouse`, `MQTT over TLS`, `BOLA`, `RBAC`, dan `Cyber-Physical Safety` tidak dipaksa diterjemahkan ke padanan Indonesia yang janggal.
 - **Tiga preset register:** `teknis` (default), `akademik`, dan `semiformal`.
 - **Kalkulasi Markdown-aware:** `scripts/metrik.py` otomatis mengabaikan frontmatter YAML, blok kode berpagar, tabel, heading, blockquote, inline code, URL tautan, dan daftar pustaka sebelum menghitung metrik prosa.

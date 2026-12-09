@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-metrik.py - Pengukur metrik gaya dan pola AI untuk teks berbahasa Indonesia.
+metrik.py - Pengukur metrik gaya, wacana, dan format AI untuk teks bahasa Indonesia.
 
 Menghitung 9 metrik berambang (panjang kalimat, simpangan baku, kalimat panjang,
 koordinasi klausa, konektor klise, verba ringan, enumerasi 'seperti', frekuensi
-'merupakan', dan tanda pisah em/en dash) serta diagnostik wacana dan kaidah EYD.
+'merupakan', dan tanda pisah em/en dash) serta diagnostik wacana, format Markdown,
+dan kaidah EYD.
 
 Penggunaan:
     python3 metrik.py berkas.md --preset teknis
@@ -57,10 +58,49 @@ POLA_SANGKAL = re.compile(
 
 POLA_PEMBUKA_MONOTON = re.compile(
     r"^(?:Pertanyaannya sederhana|Gagasannya sederhana|Idenya (?:sederhana|sesederhana)|"
-    r"Hasilnya tegas|Prosedurnya begini|Cara membacanya begini|"
-    r"Mari kita (?:lihat|mulai|bahas)|Konsekuensinya,|Perhatikan bahwa|"
+    r"Intinya sederhana|Hasilnya tegas|Prosedurnya begini|Cara membacanya begini|"
+    r"Mari kita (?:lihat|mulai|bahas)|Konsekuensinya,|Perhatikan bahwa|Jujur saja,|"
+    r"Pesan utamanya jelas|Perbedaan ini penting|"
     r"Di situlah\b[^.!?]{0,60}\byang sebenarnya)\b",
     re.I,
+)
+
+POLA_EKOR_PENEGAS = re.compile(
+    r",\s*(?:(?:sekaligus|seraya|yang sekaligus|sehingga turut)\s+"
+    r"(?:mencerminkan|menegaskan|menggarisbawahi|memperkuat|memastikan|menunjukkan komitmen|menyoroti)"
+    r"|(?:mencerminkan|menggarisbawahi|menegaskan pentingnya|menyoroti pentingnya))\b",
+    re.I,
+)
+
+POLA_MUSUH_IMAJINER = re.compile(
+    r"\b(?:saya tidak mengatakan bahwa|ini bukan (?:semata-mata|hanya) soal|"
+    r"pendekatan yang menggoda adalah|mungkin ada yang beranggapan|"
+    r"pada intinya,?\s+pertanyaan sebenarnya|pertanyaan sebenarnya adalah|"
+    r"yang paling menentukan pada dasarnya|menjadi jebakan ketika|"
+    r"menandai titik balik|membuka era baru|masa depan terlihat cerah)\b",
+    re.I,
+)
+
+POLA_CELAH_SPEKULATIF = re.compile(
+    r"\b(?:meskipun detail spesifik(?:nya)? tidak|tidak terdokumentasi secara luas|"
+    r"berdasarkan informasi yang tersedia hingga|hingga batas pengetahuan|"
+    r"kemungkinan besar (?:didirikan|dirancang|dibangun|berasal|mulai))\b",
+    re.I,
+)
+
+POLA_META_DOKUMEN = re.compile(
+    r"\b(?:bagian ini (?:disusun|diorganisasi|membahas cara)|"
+    r"tabel di bawah ini membandingkan|"
+    r"ditambahkan untuk menggantikan (?:pendekatan|metode|cara) sebelumnya)\b",
+    re.I,
+)
+
+POLA_KAPITAL_PENEKANAN = re.compile(
+    r"\b(?=[A-Z\s]*[A-Z]{4,})[A-Z]{2,}(?:\s+[A-Z]{2,}){2,}\b"
+)
+
+POLA_KUTIP_PENDEK = re.compile(
+    r'["\u201c]([^"\u201d\n]{2,35})["\u201d]'
 )
 
 VERBA_LAPOR = (
@@ -212,6 +252,8 @@ LEWATI = re.compile(
 )
 
 POLA_BULLET = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s+")
+POLA_INLINE_HEADER = re.compile(r"^\s*[-*+]\s+(?:\*\*[^*]{2,45}:\*\*|\*\*[^*]{2,45}\*\*:)\s+")
+POLA_GARIS_HR = re.compile(r"^\s*(?:[-*_]\s*){3,}$")
 
 
 def bersihkan_dokumen(teks):
@@ -394,9 +436,74 @@ def pendek_lepas(teks):
     return hasil
 
 
-def periksa_kaidah(kal, body):
-    """Diagnostik wacana dan kaidah EYD/KBBI tanpa ambang keras."""
+def periksa_format_markdown(teks):
+    """Deteksi kebiasaan format Markdown AI pada dokumen asli (tanpa frontmatter/kode)."""
+    doc = bersihkan_dokumen(teks)
+    baris = doc.split("\n")
+
+    # 1. Inline-header list berulang (2+ butir berturut-turut dengan **Label:**)
+    inline_hits = []
+    run = []
+    for b in baris:
+        if POLA_INLINE_HEADER.match(b):
+            run.append(b.strip()[:75])
+        else:
+            if len(run) >= 2:
+                inline_hits.append(f"{len(run)} butir berurutan ({run[0]})")
+            run = []
+    if len(run) >= 2:
+        inline_hits.append(f"{len(run)} butir berurutan ({run[0]})")
+
+    # 2. Heading diikuti satu paragraf baris pendek (<= 6 kata) sebelum isi utama
+    blok = [b.strip() for b in re.split(r"\n\s*\n", doc) if b.strip()]
+    judul_ulang = []
+    for i in range(len(blok) - 2):
+        if re.match(r"^#{1,6}\s+", blok[i]):
+            nxt = blok[i + 1]
+            if (
+                "\n" not in nxt
+                and not nxt.startswith(("#", "|", "-", "*", "+", ">", "!["))
+                and not POLA_GARIS_HR.match(nxt)
+                and 1 <= len(nxt.split()) <= 6
+                and not nxt.endswith(":")
+            ):
+                judul_ulang.append(f"{blok[i][:35]} -> {nxt}")
+
+    # 3. Garis pemisah horizontal (--- / ***) berlebih
+    n_hr = sum(1 for b in baris if POLA_GARIS_HR.match(b))
+    garis_berlebih = [f"{n_hr} garis pemisah horizontal"] if n_hr >= 3 else []
+
+    return {
+        "inline_header": inline_hits,
+        "judul_berulang": judul_ulang,
+        "garis_berlebih": garis_berlebih,
+    }
+
+
+def periksa_kaidah(kal, body, teks, kata):
+    """Diagnostik wacana, format Markdown, dan kaidah EYD/KBBI tanpa ambang keras."""
     h = {}
+    h["ekor_penegas"] = [m.group(0).lstrip(", ") for m in POLA_EKOR_PENEGAS.finditer(body)]
+    h["musuh_imajiner"] = [m.group(0) for m in POLA_MUSUH_IMAJINER.finditer(body)]
+    h["celah_spekulatif"] = [m.group(0) for m in POLA_CELAH_SPEKULATIF.finditer(body)]
+    h["meta_dokumen"] = [m.group(0) for m in POLA_META_DOKUMEN.finditer(body)]
+    h["pembuka_monoton"] = [k[:75] for k in kal if POLA_PEMBUKA_MONOTON.match(k)]
+
+    fmt = periksa_format_markdown(teks)
+    h["inline_header"] = fmt["inline_header"]
+    h["judul_berulang"] = fmt["judul_berulang"]
+    h["garis_berlebih"] = fmt["garis_berlebih"]
+
+    kutip_pendek = [
+        m.group(0)
+        for m in POLA_KUTIP_PENDEK.finditer(body)
+        if 1 <= len(m.group(1).split()) <= 3
+    ]
+    h["kutip_berlebih"] = (
+        kutip_pendek if len(kutip_pendek) >= 4 and (len(kutip_pendek) / kata * 1000) >= 6.0 else []
+    )
+    h["kapital_penekanan"] = [m.group(0) for m in POLA_KAPITAL_PENEKANAN.finditer(body)]
+
     h["subjek_hilang"] = [k for k in kal if POLA_SUBJEK_HILANG.match(k)]
     h["konjungsi_ganda"] = [m.group(0) for m in POLA_KONJ_GANDA.finditer(body)]
     h["sedangkan_awal"] = [k[:75] for k in kal if POLA_SEDANGKAN_AWAL.match(k)]
@@ -419,7 +526,6 @@ def periksa_kaidah(kal, body):
     h["sitasi_formula"] = formula + (menurut if len(menurut) >= 3 else [])
     h["residu_bot"] = [m.group(0) for m in POLA_RESIDU_BOT.finditer(body)]
     h["rentang_semu"] = [m.group(0) for m in POLA_RENTANG_SEMU.finditer(body)]
-    h["pembuka_monoton"] = [k[:75] for k in kal if POLA_PEMBUKA_MONOTON.match(k)]
     tanpa_kutipan = re.sub(r'["\u201c][^"\u201d]*["\u201d]', " ", body)
     h["saya"] = [
         k[:75]
@@ -430,10 +536,19 @@ def periksa_kaidah(kal, body):
 
 
 LABEL_KAIDAH = [
+    ("ekor_penegas", "Klausa ekor penegas dangkal (sekaligus mencerminkan/menegaskan)"),
+    ("musuh_imajiner", "Debat musuh imajiner, aforisme kosong, atau inflasi signifikansi"),
+    ("celah_spekulatif", "Pengisian celah spekulatif atau disclaimer batas pengetahuan"),
+    ("meta_dokumen", "Menulis tentang dokumennya sendiri, bukan topiknya"),
+    ("pembuka_monoton", "Pembuka kalimat monoton atau theatrical takeaway"),
+    ("inline_header", "Inline-header list berulang (- **Label:** ...)"),
+    ("judul_berulang", "Heading diikuti satu baris pendek pengulang"),
+    ("garis_berlebih", "Garis pemisah horizontal (---) berlebih di dokumen"),
+    ("kutip_berlebih", "Tanda kutip berlebihan pada kata/frasa pendek"),
+    ("kapital_penekanan", "Penekanan HURUF KAPITAL berderet di tengah prosa"),
     ("subjek_hilang", "Preposisi menghilangkan subjek (Dalam laporan ini menunjukkan)"),
     ("konjungsi_ganda", "Konjungsi berpasangan (Meskipun..., tetapi; Karena..., maka)"),
     ("sedangkan_awal", "Kata 'Sedangkan' di awal kalimat"),
-    ("pembuka_monoton", "Pembuka kalimat monoton/formulaik"),
     ("rujukan_spasial", "Rujukan spasial semu (tabel di bawah ini, grafik di atas)"),
     ("tidak_baku", "Bentuk tidak baku KBBI atau bentuk terikat terpisah"),
     ("modal_ganda", "Modalitas bertumpuk (mungkin dapat, berpotensi dapat)"),
@@ -511,7 +626,7 @@ def ukur(teks):
         "triplet": cari_triplet(kal),
         "pendek_lepas": pendek_lepas(teks),
         "sejajar": deret_sejajar(kal),
-        "kaidah": periksa_kaidah(kal, body),
+        "kaidah": periksa_kaidah(kal, body, teks, kata),
     }
 
 
@@ -599,13 +714,13 @@ def cetak(m, nama_preset):
         if isi:
             temuan_kaidah.append((label, isi))
     if temuan_kaidah:
-        print("  Temuan kaidah & wacana (tinjau sebelum menyunting):")
+        print("  Temuan wacana, format, & kaidah (tinjau sebelum menyunting):")
         for label, isi in temuan_kaidah:
             print(f"    - {label}: {len(isi)}")
             for c in isi[:3]:
                 print("      > " + c[:80])
     else:
-        print("  Temuan kaidah & wacana: 0")
+        print("  Temuan wacana, format, & kaidah: 0")
 
     saran(m, p)
 
@@ -657,7 +772,7 @@ def saran(m, p):
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Ukur metrik gaya dan pola AI pada teks bahasa Indonesia."
+        description="Ukur metrik gaya, wacana, dan format AI pada teks bahasa Indonesia."
     )
     ap.add_argument("berkas", help="Path berkas teks/Markdown, atau '-' untuk stdin")
     ap.add_argument(

@@ -1,6 +1,10 @@
 # Katalog Pola AI dan Kaidah Bahasa Indonesia
 
-Referensi untuk skill `humanize`. Berfokus pada pola tulisan AI dalam bahasa Indonesia, pemisahan istilah teknis Inggris dari kalke prosa, positif palsu, dan register yang dikecualikan.
+Referensi untuk skill `humanize`. Berfokus pada pola tulisan AI dalam bahasa Indonesia, pemisahan istilah teknis Inggris dari kalke prosa, format Markdown, positif palsu, dan register yang dikecualikan.
+
+**Kekuatan sinyal:**
+- **`[kuat]`** — langsung sunting walau muncul sekali.
+- **`[lemah sendiri]`** — wajar jika muncul sesekali; sunting bila bergerombol atau bergabung dengan pola lain.
 
 ---
 
@@ -21,7 +25,7 @@ Istilah arsitektur, rekayasa perangkat lunak, jaringan, keamanan siber, AI/data,
   - Nama produk, protokol, merek, dan organisasi ditulis tegak sesuai kapitalisasi aslinya (contoh: OpenFOAM, PostgreSQL, Kubernetes, GitHub).
   - Istilah serapan yang memang sudah mapan dalam bahasa Indonesia (*enkripsi*, *algoritma*, *konveksi*, *analisis*, *risiko*) tetap dipakai secara konsisten; jangan mengganti istilah di tengah dokumen jika sumber sudah memilih satu bentuk.
 
-### Kalke prosa yang wajib ditulis ulang
+### Kalke prosa yang wajib ditulis ulang `[kuat]`
 
 Kalke terjadi ketika struktur kalimat, kolokasi, atau idiom bahasa Inggris dialihbahasakan kata demi kata ke dalam prosa Indonesia. Uji tiap paragraf dengan pertanyaan: *apakah kalimat Inggris di baliknya bisa direkonstruksi klausa demi klausa?* Jika ya, tulis ulang gagasannya secara idiomatis Indonesia.
 
@@ -62,14 +66,14 @@ Verba diubah menjadi nomina lalu digantung pada verba pengosong (*melakukan*, *m
 
 **Subjek nominalisasi abstrak:** Hindari membuka kalimat berulang kali dengan nomina abstrak sebagai pelaku (*Kapasitas penyimpanan sebesar itu belum memungkinkan...*, *Penerapan mekanisme tersebut mendukung...*). Ganti dengan pelaku konkret atau verba langsung (*Kapasitas sebesar itu belum cukup untuk...*, *Mekanisme tersebut mendukung...*).
 
-### A2. Pasif refleks menumpuk
+### A2. Pasif refleks menumpuk `[lemah sendiri]`
 
-Pasif sah pada bagian metode dan hasil (lihat F1). Yang terasa AI adalah deretan pasif (*dilakukan*, *dilaksanakan*, *diperoleh*, *ditunjukkan*) berturut-turut saat pelakunya jelas dan kalimat aktif jauh lebih ringkas.
+Pasif sah pada bagian metode dan hasil (lihat F2). Yang terasa AI adalah deretan pasif (*dilakukan*, *dilaksanakan*, *diperoleh*, *ditunjukkan*) berturut-turut saat pelakunya jelas dan kalimat aktif jauh lebih ringkas.
 
 - **Sebelum:** Pengiriman data dilakukan dengan menggunakan MQTT over TLS. Data disimpan di buffer lokal terlebih dahulu. Setelah jaringan pulih, sinkronisasi dilakukan ke Data Lakehouse.
 - **Sesudah:** Perangkat mengirim data lewat MQTT over TLS. Saat koneksi putus, mekanisme Store-and-Forward menyimpan data di buffer lokal lalu menyinkronkannya ke Data Lakehouse begitu jaringan pulih.
 
-### A3. *yang mana* dan *di mana* / *dimana* sebagai pronomina relatif
+### A3. *yang mana* dan *di mana* / *dimana* sebagai pronomina relatif `[kuat]`
 
 Keduanya kalke dari *which* dan *where*. *yang mana* hanya untuk kalimat tanya pilihan; *di mana* (ditulis terpisah) hanya untuk keterangan tempat yang sesungguhnya.
 
@@ -87,25 +91,25 @@ Dua ekstrem pola AI:
 - **Sebelum:** Gateway menerima telemetri dari sensor. Data tidak langsung dikirim ke cloud. Gateway menyaring anomali dulu di edge.
 - **Sesudah:** Gateway menerima telemetri dari sensor, tetapi tidak langsung meneruskannya ke cloud karena proses penyaringan anomali berjalan dulu di sisi edge.
 
-### A5. *merupakan* sebagai kopula bawaan
+### A5. *merupakan* sebagai kopula bawaan `[lemah sendiri]`
 
 Sah untuk definisi sejati. Menjadi pola AI bila dipakai di setiap pembuka paragraf atau menggantikan verba yang sebenarnya sudah ada.
 
 - **Sebelum:** Kerentanan BOLA merupakan penyebab terjadinya kebocoran data antar-pengguna.
 - **Sesudah:** Kerentanan BOLA menyebabkan kebocoran data antar-pengguna.
 
-### A6. Preposisi yang menghilangkan subjek
+### A6. Preposisi yang menghilangkan subjek `[kuat]`
 
 Kalimat dibuka *Dalam*, *Pada*, *Di dalam*, atau *Bagi*, lalu langsung disusul verba aktif tanpa subjek.
 
 - **Sebelum:** Dalam laporan ini menunjukkan bahwa RBAC belum diterapkan pada endpoint internal.
 - **Sesudah:** Laporan ini menunjukkan bahwa RBAC belum diterapkan pada endpoint internal. (Atau pasif: *Dalam laporan ini ditunjukkan bahwa...*)
 
-### A7. Konjungsi berpasangan
+### A7. Konjungsi berpasangan `[kuat]`
 
 Jangan memasangkan konjungsi anak kalimat dan induk kalimat sekaligus (*Meskipun..., tetapi...*, *Walaupun..., namun...*, *Karena..., maka...*). Pilih satu saja. (*Jika..., maka...* sah pada pernyataan logika/matematika.)
 
-### A8. *Sedangkan* di awal kalimat
+### A8. *Sedangkan* di awal kalimat `[kuat]`
 
 *Sedangkan* adalah konjungsi intrakalimat. Gabungkan dengan kalimat sebelumnya memakai koma, atau ganti dengan penghubung antarkalimat seperti *Sebaliknya* atau *Sementara itu*.
 
@@ -113,7 +117,7 @@ Jangan memasangkan konjungsi anak kalimat dan induk kalimat sekaligus (*Meskipun
 
 ## B. Leksikal dan Nada
 
-### B1. Pleonasme
+### B1. Pleonasme `[kuat]`
 
 Hapus unsur ganda: *adalah merupakan*, *agar supaya*, *demi untuk*, *sangat ... sekali*, *banyak faktor-faktor*, *saling bertukar satu sama lain*, *naik ke atas*, *turun ke bawah*, *sejak dari*, *disebabkan karena*.
 
@@ -123,11 +127,11 @@ Buang frasa yang tidak menambah fakta: *sangat penting*, *tidak dapat dipungkiri
 
 Pada register akademik dan teknis formal, ganti *mengupas* / *mengupas tuntas* dengan *membahas* atau *menguraikan*.
 
-### B3. Kosakata bergengsi tanpa fungsi
+### B3. Kosakata bergengsi tanpa fungsi `[lemah sendiri]`
 
 *mengoptimalkan* (padahal tidak ada optimasi terukur), *mengimplementasikan* (ketika *memakai* atau *menerapkan* lebih lugas), *merealisasikan*, *mengakomodasi*, *holistik*, *komprehensif*, *lanskap*, *krusial*, *esensial*, *fundamental*, *masif*, dan *signifikan* di luar konteks statistik.
 
-### B4. Modalitas bertumpuk dan derajat kepastian
+### B4. Modalitas bertumpuk dan derajat kepastian `[lemah sendiri]`
 
 Satu klausa cukup memuat satu penanda ketidakpastian (*mungkin dapat berpotensi menurunkan* menjadi *berpotensi menurunkan* atau *dapat menurunkan*).
 
@@ -144,17 +148,38 @@ Hindari *Banyak peneliti sepakat bahwa...*, *Para ahli menyatakan...*, *Berbagai
 
 ### B6. Personifikasi benda mati dan register kolokial yang meleset
 
-Pada teks teknis dan akademik, model, algoritma, protokol, dan data tidak punya watak atau emosi (*model yang malas*, *sistem yang cerewet*, *algoritma berani mengambil risiko*, *persamaan tahu*). Ganti dengan perilaku teknis yang terukur (*model acuan naif*, *detektor terlalu sensitif sehingga alarm palsu naik*, *fungsi biaya membobot asimetri galat*).
+Pada teks teknis dan akademik, model, algoritma, protokol, dan data tidak punya watak atau emosi (*model yang malas*, *sistem yang cerewet*, *algoritma berani mengambil risiko*, *persamaan tahu*, *dashboard memahami kebutuhan tim*). Ganti dengan perilaku teknis yang terukur (*model acuan naif*, *detektor terlalu sensitif sehingga alarm palsu naik*, *fungsi biaya membobot asimetri galat*, *dashboard menampilkan tiga metrik utama*).
 
 Metafora teknis yang sudah baku di literatur tetap sah (*gradien lenyap*, *deadlock*, *bottleneck*, *kurva mendatar*).
 
 Untuk register `teknis` dan `akademik`, ganti ungkapan kolokial (*mengganggu tidur teknisi*, *bergantung pada nasib*, *tukar gulingnya*, *berayun dari 60 sampai 78*) dengan ungkapan lugas (*memicu inspeksi lapangan yang tidak perlu*, *rentan terhadap variasi acak*, *trade-off operasional*, *berfluktuasi antara 60 hingga 78*), tanpa menjadikannya birokratis.
 
+### B7. Putar-putar sinonim (*Synonym cycling*)
+
+Model sering menghindari pengulangan satu kata dengan menggantinya secara artifisial (*gateway* -> *gerbang perantara* -> *simpul penghubung*). Pada laporan dan jawaban teknis, mengulang istilah yang tepat jauh lebih jernih dan terasa seperti tulisan manusia daripada memutar-mutar sinonim.
+
+- **Sebelum:** Gateway menerima telemetri sensor. Gerbang perantara itu memvalidasi paket, lalu simpul penghubung tersebut meneruskannya ke broker.
+- **Sesudah:** Gateway menerima telemetri sensor, memvalidasi paketnya, lalu meneruskannya ke broker.
+
+### B8. Pengisian celah spekulatif dan disclaimer batas pengetahuan `[kuat]`
+
+Ketika sumber tidak memuat fakta tertentu, model cenderung menulis disclaimer lalu menambalnya dengan tebakan yang terdengar masuk akal (*Meskipun detail spesifiknya tidak terdokumentasi secara luas, kemungkinan besar sistem ini dirancang pada...*, *Berdasarkan informasi yang tersedia hingga saat ini...*). Nyatakan singkat apa yang tidak ada di sumber, atau hapus kalimatnya sama sekali.
+
+- **Sebelum:** Meskipun detail arsitektur awalnya tidak terdokumentasi secara luas, sistem ini kemungkinan besar mulai memakai Data Lakehouse pada awal 2023.
+- **Sesudah:** Dokumen sumber tidak mencantumkan waktu migrasi ke Data Lakehouse. (Atau hapus kalimatnya.)
+
+### B9. Klausa ekor penegas dangkal `[kuat]`
+
+Padanan Indonesia dari *shallow `-ing` phrases*: ekor kalimat *..., sekaligus mencerminkan / menegaskan / menggarisbawahi / memperkuat / memastikan / menyoroti pentingnya...* yang ditempel pada fakta sederhana agar terdengar lebih dalam. Pertahankan hanya bila sumber memang membuktikan klaim ekor tersebut; jika tidak, potong dan biarkan faktanya berdiri sendiri.
+
+- **Sebelum:** Sensor mengirim telemetri tiap 5 detik lewat MQTT over TLS, sekaligus mencerminkan komitmen pabrik terhadap transparansi operasional dan menegaskan pentingnya Cyber-Physical Safety.
+- **Sesudah:** Sensor mengirim telemetri tiap 5 detik lewat MQTT over TLS.
+
 ---
 
 ## C. Kohesi dan Alur
 
-### C1. Konektor bertumpuk
+### C1. Konektor bertumpuk `[lemah sendiri]`
 
 Teks AI sering membuka hampir tiap kalimat atau paragraf dengan *Selain itu*, *Namun demikian*, *Di sisi lain*, *Oleh karena itu*, *Dengan demikian*, *Lebih lanjut*, *Akan tetapi*.
 
@@ -174,15 +199,16 @@ Buka kalimat dengan topik yang sudah dikenal dari kalimat sebelumnya agar alur t
 
 ## D. Struktur Wacana dan Format
 
-### D1. Formula pembuka
+### D1. Formula pembuka `[kuat]`
 
 Buang pembuka klise: *Seiring dengan perkembangan teknologi yang semakin pesat*, *Di era digital saat ini*, *Dalam dunia yang serba cepat*, *Tidak dapat dipungkiri bahwa*, *Sebagaimana kita ketahui bersama*. Masuk langsung ke inti persoalan atau fakta spesifik.
 
-### D2. Formula penutup, punchline, dan pengulangan paragraf
+### D2. Formula penutup, inflasi signifikansi, dan drama staccato `[kuat]`
 
-Buang penutup klise (*Dengan demikian, dapat disimpulkan bahwa*, *Sebagai penutup*, *Pada akhirnya... sangat penting*) serta punchline dramatis (*Di situlah tantangan sebenarnya*, *Itulah kemenangan nyatanya*).
-
-Kalimat penutup paragraf yang sekadar mengulang kalimat sebelumnya tetap terasa AI meskipun faktual. Akhiri paragraf pada fakta terakhir, konsekuensi nyata, atau pengakuan batas yang membawa informasi baru.
+- **Penutup klise & optimis kosong:** buang *Dengan demikian, dapat disimpulkan bahwa*, *Sebagai penutup*, *Pada akhirnya... sangat penting*, *Masa depan terlihat cerah...*, *langkah besar menuju masa depan yang lebih baik*.
+- **Inflasi signifikansi:** buang *menandai titik balik penting dalam evolusi...*, *membuka era baru...*, serta subbab template *Tantangan dan Prospek Masa Depan* yang isinya cuma optimisme umum.
+- **Punchline, theatrical takeaways & staccato drama:** buang *Di situlah tantangan sebenarnya*, *Pesan utamanya jelas:*, *Perbedaan ini penting.*, *Intinya sederhana:*, dan deret fragmen dramatis (*Tanpa celah. Tanpa kompromi. Tanpa toleransi.*).
+- **Penutup pengulang:** kalimat penutup paragraf yang sekadar mengulang kalimat sebelumnya tetap terasa AI meskipun faktual. Akhiri paragraf pada fakta terakhir, konsekuensi nyata, atau pengakuan batas yang membawa informasi baru.
 
 ### D3. Triplet dan deret sejajar
 
@@ -194,7 +220,7 @@ Penanganan untuk triplet:
 3. **Pisahkan butir yang hubungannya berbeda** ke kalimat sendiri.
 4. **Pecah atau ubah menjadi klausa berpasangan** untuk deret 4+ butir berawalan nominalisasi seragam.
 
-Satu triplet sesekali yang ketiga butirnya benar-benar berbeda tidak masalah; yang perlu dihilangkan adalah gerombolan triplet atau triplet di dalam kurung yang seragam.
+Satu triplet sesekali yang ketiga butirnya benar-benar berbeda tidak masalah (`[lemah sendiri]`); yang perlu dihilangkan adalah gerombolan triplet atau triplet di dalam kurung yang seragam.
 
 ### D4. Enumerasi bersandar *seperti*
 
@@ -202,33 +228,55 @@ Bedakan dua fungsi:
 - **Enumerasi menumpuk** (*protokol keamanan seperti A, B, dan C*): jika hanya ilustrasi, pilih satu contoh terkuat; jika semua anggota penting, jadikan objek langsung tanpa *seperti* atau pecah menjadi daftar terstruktur.
 - **Rujukan atau perbandingan** (*seperti yang ditunjukkan pada Tabel 2*): **biarkan**, ini konstruksi baku.
 
-### D5. Pembuka penanda arah dan paragraf terlalu terpola
+### D5. Pembuka penanda arah dan paragraf terlalu terpola `[kuat]`
 
-Hindari kalimat pembuka yang hanya mengumumkan topik tanpa membawa fakta (*Kemudian ada tantangan infrastruktur.*, *Pertanyaannya sederhana.*, *Gagasannya sederhana.*, *Mari kita lihat.*, *Prosedurnya begini.*, *Konsekuensinya,*). Uji dengan menghapusnya: bila tidak ada informasi yang hilang, satukan langsung dengan fakta pertama paragraf itu.
+Hindari kalimat pembuka yang hanya mengumumkan topik tanpa membawa fakta (*Kemudian ada tantangan infrastruktur.*, *Pertanyaannya sederhana.*, *Gagasannya sederhana.*, *Mari kita lihat.*, *Prosedurnya begini.*, *Konsekuensinya,*, *Jujur saja,*). Uji dengan menghapusnya: bila tidak ada informasi yang hilang, satukan langsung dengan fakta pertama paragraf itu.
 
 Hindari juga pola paragraf mekanis yang selalu mengikuti urutan identik (kalimat tesis eksplisit -> tiga kalimat pendukung -> kalimat simpul) atau daftar fakta kronologis yang datar tanpa diikat ke argumen lewat *karena*, *sehingga*, atau perbandingan angka.
 
-### D6. Daftar dan cetak tebal dekoratif
+### D6. Format Markdown dan tipografi dekoratif `[kuat bila berulang]`
 
-Jangan memecah prosa naratif menjadi bullet list yang tidak perlu. Bila memakai daftar, hindari pola AI yang memberi label cetak tebal dan titik dua pada setiap butir (*- **Keamanan:** Keamanan ditingkatkan dengan...*) jika labelnya hanya mengulang kalimat sesudahnya. Gunakan cetak tebal hanya untuk istilah yang sedang didefinisikan atau penanda struktural yang benar-benar membantu pemindaian. Pada laporan resmi dan teknis, hapus emoji dekoratif dan judul bergaya clickbait (*Mengapa RBAC Penting? Jawabannya Mengejutkan*).
+- **Inline-header list mekanis:** hindari bullet yang semuanya dibuka label cetak tebal dan titik dua yang hanya mengulang kalimatnya (`- **Keamanan:** Keamanan ditingkatkan...`). Ubah menjadi prosa ringkas atau hapus label redundannya.
+- **Judul diulang di kalimat pertama:** jangan menaruh satu baris pendek yang mengulang heading sebelum isi sesungguhnya (`## Performa` -> `Kecepatan sangat menentukan.` -> baru paragraf isi). Hapus baris pengulang itu.
+- **Title Case pada daftar & garis `---` di tiap subbab:** gunakan *sentence case* biasa untuk butir daftar (kecuali nama diri dan akronim), dan jangan menyisipkan garis horizontal `---` di setiap pergantian subbab.
+- **Tanda kutip berlebihan (*scare quotes*):** jangan membungkus kata biasa dengan tanda kutip untuk memberi penekanan atau jarak (*"solusi" ini "mempercepat" "alur kerja"*). Pakai tanda kutip hanya untuk kutipan nyata, judul, atau satu istilah ironis yang memang disengaja.
+- **Penekanan HURUF KAPITAL:** jangan menulis klausa atau deret kata dengan huruf kapital semua di tengah paragraf (*sistem HARUS SEGERA DIPERBAIKI*); bangun penekanan lewat susunan kalimat.
+- **Emoji & judul clickbait:** pada laporan resmi dan teknis, hapus emoji dekoratif (`🚀`, `💡`, `✅`) dan judul bergaya artikel populer (*Mengapa RBAC Penting? Jawabannya Mengejutkan*).
 
-### D7. Penyangkalan antisipatif (*bukan berarti* / *bukan X, melainkan Y*)
+### D7. Penyangkalan antisipatif, debat musuh imajiner, dan aforisme kosong `[kuat]`
 
-Salah satu pola AI yang paling mencolok: menyangkal kesimpulan yang tidak pernah diajukan pembaca lalu menyelipkan maksud sebenarnya lewat kontras (*Ini bukan berarti...*, *Hal ini bukan berarti...*, *bukan sekadar X, melainkan Y*, *bukan X, melainkan Y* di akhir kalimat/paragraf).
+Tiga pola *staging* yang paling kuat menandakan keluaran model:
 
-Nyatakan langsung secara positif. (*tidak berarti* dalam makna statistik seperti *perbedaannya tidak berarti* bukan pelanggaran.)
-
-- **Sebelum:** Enkripsi pada MQTT over TLS sangat kuat. Ini bukan berarti sistem otomatis aman dari penyalahgunaan akses.
-- **Sesudah:** Enkripsi pada MQTT over TLS melindungi jalur komunikasi, tetapi sistem tetap membutuhkan RBAC untuk membatasi hak akses tiap klien.
+1. **Penyangkalan antisipatif:** *Ini bukan berarti...*, *Hal ini bukan berarti...*, *bukan sekadar X, melainkan Y*, *bukan X, melainkan Y* di akhir kalimat/paragraf. Nyatakan isinya secara positif. (*tidak berarti* dalam makna statistik bukan pelanggaran.)
+   - **Sebelum:** Enkripsi pada MQTT over TLS sangat kuat. Ini bukan berarti sistem otomatis aman dari penyalahgunaan akses.
+   - **Sesudah:** Enkripsi pada MQTT over TLS melindungi jalur komunikasi, tetapi sistem tetap membutuhkan RBAC untuk membatasi hak akses tiap klien.
+2. **Berdebat dengan musuh imajiner (*Arguing with no one*):** *Saya tidak mengatakan bahwa...*, *Ini bukan semata-mata soal...*, *Pendekatan yang menggoda adalah..., namun...*, *Mungkin ada yang beranggapan...* untuk menyangkal keberatan yang tidak pernah muncul. Hapus pembelaannya dan langsung nyatakan klaim sebenarnya.
+   - **Sebelum:** Pendekatan yang menggoda adalah mematikan validasi token demi kecepatan, namun itu berbahaya. Sistem memvalidasi token di cache lokal.
+   - **Sesudah:** Sistem memvalidasi token di cache lokal agar pemeriksaan akses tetap cepat.
+3. **Aforisme sok mendalam:** *Pada intinya, pertanyaan sebenarnya adalah...*, *Yang paling menentukan pada dasarnya adalah...*, *X adalah bahasa dari Y*, *X menjadi jebakan ketika...*. Ganti dengan pernyataan konkret.
 
 ### D8. Sitasi formulaik dan rujukan spasial semu
 
 - **Sitasi formulaik:** Hindari deret *Menurut A (2022)... Senada dengan itu, B (2023)...*. Fokuskan kalimat pada temuannya lalu letakkan rujukan di dalam kurung *(A, 2022; B, 2023)*, kecuali jurnal memang meminta gaya naratif konsisten.
 - **Rujukan spasial semu:** Ganti *tabel di bawah ini* atau *gambar di atas* dengan nomor rujukan (*Tabel 2.1*, *Gambar 3*). Jika naskah belum bernomor, jangan mengarang nomor; masukkan ke poin konfirmasi.
 
-### D9. Residu percakapan dan tanda pisah
+### D9. Residu percakapan dan tanda pisah `[kuat]`
 
-Hapus seluruh residu chatbot (*Tentu, berikut...*, *Semoga membantu*, *Jangan ragu untuk bertanya*). Hapus em dash (`—`) dan en dash (`–`) di badan prosa; ganti dengan koma, titik dua, tanda kurung, atau titik.
+Hapus seluruh residu chatbot (*Tentu, berikut...*, *Semoga membantu*, *Jangan ragu untuk bertanya*). Hapus em dash (`—`), en dash (`–`) non-rentang, dan ` -- ` di badan prosa; ganti dengan koma, titik dua, tanda kurung, atau titik.
+
+### D10. Menulis tentang dokumennya, bukan topiknya `[kuat]`
+
+Hindari kalimat yang menjelaskan struktur halaman yang sudah jelas terlihat pembaca atau proses penyusunannya (*Bagian ini disusun berdasarkan...*, *Tabel di bawah ini membandingkan...*, *Pendekatan ini ditambahkan untuk menggantikan metode sebelumnya...* di luar changelog/catatan migrasi). Bahas langsung subjeknya.
+
+- **Sebelum:** Fungsi ini ditambahkan untuk menggantikan metode lama yang melakukan iterasi linear sehingga lambat.
+- **Sesudah:** Fungsi ini memakai hash map untuk pencarian O(1), menghindari biaya O(n) dari iterasi linear.
+
+### D11. Menulis untuk pembaca yang salah (khusus jawaban/tanggapan) `[kuat]`
+
+Dalam balasan percakapan, review, atau jawaban teknis, pembaca sudah mengetahui konteks awalnya. Jangan mengulang masalah yang baru ditulis penanya, menjabarkan ulang diagnosis panjang, lalu menaruh keputusan di baris terakhir. Mulai langsung dari inti jawaban atau keputusan, lalu sertakan hanya fakta baru atau alasan yang menentukan.
+
+- **Sebelum:** Seperti yang sudah disebutkan, endpoint `/orders` saat ini belum memeriksa kepemilikan objek sehingga rentan BOLA. Setelah menelusuri kode middleware dan melihat log akses, kita perlu menambahkan cek ownership. Jadi, sebaiknya kita pasang guard di controller dulu.
+- **Sesudah:** Pasang guard kepemilikan objek di controller `/orders` dulu untuk menutup celah BOLA. Pemeriksaan di lapisan middleware bersama bisa menyusul di PR terpisah karena menyentuh seluruh endpoint lain.
 
 ---
 
@@ -238,14 +286,14 @@ Hapus seluruh residu chatbot (*Tentu, berikut...*, *Semoga membantu*, *Jangan ra
 - **Peluluhan KTSP:** *k, t, s, p* luluh setelah *me-*/*pe-* (*memengaruhi*, *menyintesis*, *menaati*, *menerjemahkan*, *mengubah* dari *ubah*). Gugus konsonan tidak luluh (*menstabilkan*, *mentransmisikan*, *mempraktikkan*).
 - **Bentuk terikat ditulis serangkai:** *pascabencana*, *antarmodul*, *multidisiplin*, *nonlogam*, *subbab*, *praproses*. Gunakan tanda hubung sebelum huruf kapital atau angka (*non-ASN*, *pasca-2025*).
 - **Partikel *pun*:** terpisah setelah kata tanya/nomina (*apa pun*, *siapa pun*, *data ini pun*), serangkai pada konjungsi baku (*meskipun*, *walaupun*, *maupun*, *adapun*, *bagaimanapun*).
-- **Bentuk baku yang sering keliru:** *analisis* (bukan *analisa*), *praktik* (bukan *praktek*), *risiko* (bukan *resiko*), *standardisasi* (bukan *standarisasi*), *efektivitas* / *aktivitas* (bukan *-itas* dengan *f* -> *efektifitas*), *objek*, *subjek*, *izin*, *tampak*, *linear*, *tolok ukur* (bukan *tolak ukur*).
+- **Bentuk baku yang sering keliru:** *analisis* (bukan *analisa*), *praktik* (bukan *praktek*), *risiko* (bukan *resiko*), *standardisasi* (bukan *standarisasi*), *efektivitas* / *aktivitas* (bukan *efektifitas*, *aktifitas*), *objek*, *subjek*, *izin*, *tampak*, *linear*, *tolok ukur* (bukan *tolak ukur*).
 - **Kata ganti dan konjungsi syarat pada register `akademik`:** hindari *saya* di luar kutipan (gunakan pasif, *penulis*, *peneliti*, atau *kami*), dan utamakan *jika* / *apabila* dibanding *bila*. Pada register `teknis` dan `semiformal`, pilihan kata ganti dan *bila* lebih fleksibel mengikuti konteks.
 
 ---
 
 ## F. Positif Palsu (Jangan Disunting)
 
-Cari **gerombolan** pola, bukan satu kemunculan terpisah. Jangan mengubah hal berikut:
+Cari **gerombolan** pola untuk sinyal lemah, bukan satu kemunculan terpisah. Jangan mengubah hal berikut:
 
 - **F1. Istilah teknis bahasa Inggris dan serapan baku:** `Edge AI`, `Store-and-Forward`, `Data Lakehouse`, `MQTT over TLS`, `BOLA`, `RBAC`, `Cyber-Physical Safety`, serta serapan baku seperti *konveksi*, *algoritma*, *enkripsi*.
 - **F2. Pasif pada Metode dan Hasil:** konvensi normal teks ilmiah dan laporan pengujian.
@@ -254,7 +302,8 @@ Cari **gerombolan** pola, bukan satu kemunculan terpisah. Jangan mengubah hal be
 - **F5. Register formal dan ejaan rapi:** kerapian bahasa bukan bukti AI.
 - **F6. Metafora teknis baku:** *gradien lenyap*, *bottleneck*, *deadlock*, *race condition*, *kurva mendatar*.
 - **F7. Kesejajaran gramatikal daftar:** butir dalam satu daftar memang harus sejajar jenis katanya.
-- **F8. Detail spesifik dan pengakuan batas:** angka tak bulat, tanggal persis, nama perangkat, serta catatan keterbatasan yang jujur adalah ciri kuat tulisan manusia dan harus dipertahankan.
+- **F8. Pengulangan istilah yang tepat:** mengulang nama komponen atau istilah teknis yang jelas jauh lebih baik daripada mengganti-ganti sinonim.
+- **F9. Penanda suara manusia:** detail spesifik (angka tak bulat, tanggal persis, nama perangkat), satu kalimat pendek tegas, satu tanda kutip yang memang bermakna, serta pengakuan keterbatasan yang jujur harus dipertahankan.
 
 ---
 
