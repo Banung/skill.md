@@ -16,14 +16,33 @@ Prinsip utamanya: **pertahankan istilah teknis Inggris yang baku di lapangan, te
 
 Istilah arsitektur, rekayasa perangkat lunak, jaringan, keamanan siber, AI/data, dan standar industri yang lazim dipakai praktisi Indonesia dalam bahasa Inggris tetap ditulis dalam bahasa Inggris apa adanya:
 
-- **Contoh yang dibiarkan dalam bahasa Inggris:** `Edge AI`, `Store-and-Forward`, `Data Lakehouse`, `MQTT over TLS`, `BOLA`, `RBAC`, `Cyber-Physical Safety`, `Zero Trust`, `API Gateway`, `Rate Limiting`, `Cold Start`, `Throughput`, `Latency`, `Failover`, `Observability`, `Event-Driven`, `Prompt Injection`, `Fine-Tuning`, `CI/CD`.
+- **Contoh yang dibiarkan dalam bahasa Inggris:** `Edge AI`, `Store-and-Forward`, `Data Lakehouse`, `MQTT over TLS`, `BOLA`, `RBAC`, `Cyber-Physical Safety`, `Zero Trust`, `API Gateway`, `Rate Limiting`, `Cold Start`, `Throughput`, `Latency`, `Failover`, `Observability`, `Event-Driven`, `Prompt Injection`, `Fine-Tuning`, `CI/CD`, serta istilah komputasi sehari-hari (`file`, `browser`, `device`, `server`, `cache`, `database`, `email`, `cloud`, `bug`, `error`, `slide`).
 - **Aturan penulisan:**
-  - Tulis apa adanya dengan kapitalisasi standarnya. Jangan memaksakan padanan buatan seperti *Simpan-dan-Teruskan*, *Danau Gudang Data*, *Otorisasi Tingkat Objek Rusak*, atau *Keselamatan Siber-Fisik*.
+  - Tulis apa adanya dengan kapitalisasi standarnya. Jangan memaksakan padanan buatan atau purisme kamus yang janggal seperti *Simpan-dan-Teruskan*, *Danau Gudang Data*, *Otorisasi Tingkat Objek Rusak*, *Keselamatan Siber-Fisik*, *peramban*, *berkas* (untuk file digital), *peladen*, atau *tembolok*.
   - Jangan memiringkan setiap istilah teknis Inggris secara berlebihan di laporan teknis bila dokumen asalnya menulisnya tegak. Ikuti konvensi dokumen; bila dokumen akademik mewajibkan miring untuk istilah asing, cukup miringkan tanpa mengganti istilahnya ke padanan yang janggal.
   - Untuk akronim yang mungkin belum dikenal pembaca, perjelas kepanjangan Inggrisnya pada kemunculan pertama, misalnya `BOLA (Broken Object Level Authorization)` atau `RBAC (Role-Based Access Control)`.
-  - Kode, perintah terminal, path berkas, nama fungsi, dan kunci konfigurasi ditulis dengan monospace (`` `...` ``) dan tidak pernah diterjemahkan.
+  - Kode, perintah terminal, path file, nama fungsi, dan kunci konfigurasi ditulis dengan monospace (`` `...` ``) dan tidak pernah diterjemahkan.
   - Nama produk, protokol, merek, dan organisasi ditulis tegak sesuai kapitalisasi aslinya (contoh: OpenFOAM, PostgreSQL, Kubernetes, GitHub).
   - Istilah serapan yang memang sudah mapan dalam bahasa Indonesia (*enkripsi*, *algoritma*, *konveksi*, *analisis*, *risiko*) tetap dipakai secara konsisten; jangan mengganti istilah di tengah dokumen jika sumber sudah memilih satu bentuk.
+
+### Uji ketepatan konteks domain `[kuat pada konteks teknis]`
+
+Salah satu kesalahan paling sering saat model "mengindonesiakan" teks adalah memakai kata Indonesia yang sebenarnya **sah di satu domain, tetapi janggal atau meleset maknanya di domain yang sedang dibahas**. Sebelum memakai padanan Indonesia, uji selalu: *apakah kata ini memang biasa dipakai di konteks ini, atau hanya padanan kamus dari konteks lain?*
+
+| Kata Indonesia | Konteks yang tepat | Konteks yang meleset (jangan dipaksakan) | Pakai di konteks teknis |
+|---|---|---|---|
+| *berkas* | Dokumen fisik, administrasi (*berkas lamaran*, *berkas perkara*) | File digital di disk/memori komputer | `file` |
+| *peramban* | Hampir tidak hidup di praktik teknis | Pengganti `browser`, apalagi keliru dipakai untuk `device` | `browser` atau `device` (sesuai objeknya) |
+| *gawai* | Tulisan populer/media umum | Laporan rekayasa, IoT, atau sistem tertanam | `device` / `perangkat` |
+| *daring* / *luring* | Kegiatan, rapat, kuliah, layanan publik | Status konektivitas jaringan, node, atau sinkronisasi sistem | `online` / `offline` |
+| *galat* | Statistik, metode numerik, fisika (*galat baku*) | Log aplikasi, HTTP status, exception, atau troubleshooting | `error` |
+| *wadah* / *gerbang* / *pelabuhan* | Benda atau lokasi fisik | Infrastruktur cloud, jaringan, atau arsitektur software | `container` / `gateway` / `port` |
+| *peladen*, *tembolok*, *pangkalan data*, *surel* | Padanan kamus/puris | Dokumentasi, laporan teknis, dan komunikasi profesional | `server`, `cache`, `database`, `email` |
+| *kutu* / *pengawakutuan*, *larik* / *dawai* | Padanan kamus/puris | Pemrograman dan rekayasa perangkat lunak | `bug` / `debugging`, `array` / `string` |
+| *peranti lunak* / *keras*, *salindia*, *tetikus*, *papan tik*, *kuki* | Padanan kamus/puris | Laporan teknis, presentasi, dan dokumentasi IT | `software` / `hardware`, `slide`, `mouse`, `keyboard`, `cookie` |
+| *rantai blok*, *komputasi awan*, *masuk log* | Padanan kamus/puris | Arsitektur sistem dan keamanan | `blockchain`, `cloud`, `login` |
+
+**Prinsip praktis:** jika teks sumber sudah memakai istilah teknis yang tepat untuk konteksnya, jangan menerjemahkannya demi terlihat "lebih baku". Sebaliknya, jika konteksnya memang non-komputer (misalnya *berkas akreditasi cetak* atau *kuliah daring*), pertahankan kata Indonesianya dan jangan dipaksa ke bahasa Inggris.
 
 ### Kalke prosa yang wajib ditulis ulang `[kuat]`
 
