@@ -8,8 +8,8 @@ koordinasi klausa, konektor klise, verba ringan, enumerasi 'seperti', frekuensi
 dan kaidah EYD.
 
 Penggunaan:
-    python3 metrik.py berkas.md --preset teknis
-    python3 metrik.py berkas.md --preset akademik
+    python3 metrik.py file.md --preset teknis
+    python3 metrik.py file.md --preset akademik
     python3 metrik.py - --preset semiformal < teks.txt
 """
 
@@ -149,6 +149,31 @@ BENTUK_TIDAK_BAKU = {
     "ijin": "izin", "obyek": "objek", "subyek": "subjek",
     "kwalitas": "kualitas", "nampak": "tampak", "himbauan": "imbauan",
 }
+
+PADANAN_PURIS = {
+    "peramban": "browser (atau device sesuai konteks)",
+    "berkas": "file (jika file digital; biarkan jika berkas fisik/administrasi)",
+    "gawai": "device / perangkat",
+    "peladen": "server",
+    "tembolok": "cache",
+    "surel": "email",
+    "pengawakutuan": "debugging",
+    "salindia": "slide",
+    "tetikus": "mouse",
+    "kuki": "cookie",
+    "daring": "online (pada konteks sistem/jaringan)",
+    "luring": "offline (pada konteks sistem/jaringan)",
+}
+
+PADANAN_PURIS_FRASA = [
+    (re.compile(r"\bpangkalan\s+data\b", re.I), "pangkalan data -> database"),
+    (re.compile(r"\bperanti\s+lunak\b", re.I), "peranti lunak -> software"),
+    (re.compile(r"\bperanti\s+keras\b", re.I), "peranti keras -> hardware"),
+    (re.compile(r"\bpapan\s+(?:tik|ketik)\b", re.I), "papan tik/ketik -> keyboard"),
+    (re.compile(r"\brantai\s+blok\b", re.I), "rantai blok -> blockchain"),
+    (re.compile(r"\bkomputasi\s+awan\b", re.I), "komputasi awan -> cloud"),
+    (re.compile(r"\bmasuk\s+log\b", re.I), "masuk log -> login"),
+]
 
 POLA_TERIKAT = re.compile(
     r"\b(?:pasca|antar|multi|non|pra|sub|semi|swa|tuna|purna|nir)\s+"
@@ -509,11 +534,18 @@ def periksa_kaidah(kal, body, teks, kata):
     h["sedangkan_awal"] = [k[:75] for k in kal if POLA_SEDANGKAN_AWAL.match(k)]
     h["rujukan_spasial"] = [m.group(0) for m in POLA_RUJUKAN_SPASIAL.finditer(body)]
     tb = []
+    puris = []
     for w in re.findall(r"\b[a-z]+\b", body.lower()):
         if w in BENTUK_TIDAK_BAKU:
             tb.append(f"{w} -> {BENTUK_TIDAK_BAKU[w]}")
+        if w in PADANAN_PURIS:
+            puris.append(f"{w} -> {PADANAN_PURIS[w]}")
+    for pola, saran_frasa in PADANAN_PURIS_FRASA:
+        for _ in pola.finditer(body):
+            puris.append(saran_frasa)
     tb += [f"{m.group(0)} -> serangkai" for m in POLA_TERIKAT.finditer(body)]
     tb += ["tolak ukur -> tolok ukur" for _ in POLA_TOLAK_UKUR.finditer(body)]
+    h["padanan_puris"] = puris
     h["tidak_baku"] = tb
     h["modal_ganda"] = [m.group(0) for m in POLA_MODAL_GANDA.finditer(body)]
     h["otoritas"] = [
@@ -550,6 +582,7 @@ LABEL_KAIDAH = [
     ("konjungsi_ganda", "Konjungsi berpasangan (Meskipun..., tetapi; Karena..., maka)"),
     ("sedangkan_awal", "Kata 'Sedangkan' di awal kalimat"),
     ("rujukan_spasial", "Rujukan spasial semu (tabel di bawah ini, grafik di atas)"),
+    ("padanan_puris", "Padanan puris TI yang kaku (peramban, berkas digital, peladen, dll.)"),
     ("tidak_baku", "Bentuk tidak baku KBBI atau bentuk terikat terpisah"),
     ("modal_ganda", "Modalitas bertumpuk (mungkin dapat, berpotensi dapat)"),
     ("otoritas", "Otoritas tanpa rujukan (banyak ahli sepakat)"),
@@ -717,7 +750,8 @@ def cetak(m, nama_preset):
         print("  Temuan wacana, format, & kaidah (tinjau sebelum menyunting):")
         for label, isi in temuan_kaidah:
             print(f"    - {label}: {len(isi)}")
-            for c in isi[:3]:
+            contoh = list(dict.fromkeys(isi))[:8] if len(isi) > 3 else isi
+            for c in contoh:
                 print("      > " + c[:80])
     else:
         print("  Temuan wacana, format, & kaidah: 0")
@@ -774,7 +808,7 @@ def main():
     ap = argparse.ArgumentParser(
         description="Ukur metrik gaya, wacana, dan format AI pada teks bahasa Indonesia."
     )
-    ap.add_argument("berkas", help="Path berkas teks/Markdown, atau '-' untuk stdin")
+    ap.add_argument("file", help="Path file teks/Markdown, atau '-' untuk stdin")
     ap.add_argument(
         "--preset",
         default="teknis",
@@ -782,10 +816,10 @@ def main():
         help="Preset register target (default: teknis)",
     )
     a = ap.parse_args()
-    if a.berkas == "-":
+    if a.file == "-":
         teks = sys.stdin.read()
     else:
-        with open(a.berkas, encoding="utf-8") as f:
+        with open(a.file, encoding="utf-8") as f:
             teks = f.read()
     m = ukur(teks)
     if m is None:
